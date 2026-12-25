@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::title}, ~{::css}, ~{::content}, ~{::scripts})}">
+<head>
+    <title>Dashboard</title>
+    <th:block th:fragment="css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../static/css/main.css" th:href="@{/css/main.css}">
+    </th:block>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <div class="main">
+            <!-- Top-Right Navigation Icons -->
+            <div class="top-nav">
+                <!-- Profile Icon -->
+                <a href="profile.html" th:href="@{/profile}" class="nav-icon-btn" title="Profile" aria-label="Profile">
+                    <span class="nav-label">Profile</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </a>
+                <!-- My Trips Icon -->
+                <a href="mytrips.html" th:href="@{/mytrips}" class="nav-icon-btn" title="My Trips" aria-label="My Trips">
+                    <span class="nav-label">My Trips</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                </a>
+            </div>
+
+            <!-- Centered-Up Content -->
+            <div class="hero-section">
+                <h1>Manage Your Perfect Vacation</h1>
+                <p>This website will help you to organize your trip. No more worries about where to save sightseeings, transport and track expenses!</p>
+                <a href="newtrip.html" th:href="@{/newtrip}" class="oval-btn">Plan your trip</a>
+            </div>
+        </div>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script src="../static/js/main.js" th:src="@{/js/main.js}"></script>
+    </th:block>
+</body>
+</html>

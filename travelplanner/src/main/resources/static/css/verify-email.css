@@ -1,0 +1,53 @@
+/* White status card matching the login/signup form container */
+.verify-box {
+    background-color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Small status pill at the top of the card */
+.verify-badge {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.verify-badge--success {
+    background-color: #e6f7f9;
+    color: #138496;
+}
+
+.verify-badge--error {
+    background-color: #fde8e8;
+    color: #c53030;
+}
+
+/* Main feedback copy */
+.verify-message {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin-bottom: 1.75rem;
+}
+
+.verify-message--success {
+    color: #2c3e50;
+}
+
+.verify-message--error {
+    color: #9b2c2c;
+}
+
+/* Makes the anchor tag behave like the .login-btn button */
+.verify-btn-link {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}

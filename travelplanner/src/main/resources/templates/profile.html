@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::title}, ~{::css}, ~{::content}, ~{::scripts})}">
+<head>
+    <title>My Profile - Travel Planner</title>
+    <th:block th:fragment="css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../static/css/mytrips.css" th:href="@{/css/mytrips.css}">
+        <link rel="stylesheet" href="../static/css/profile.css" th:href="@{/css/profile.css}">
+    </th:block>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <div class="profile-page">
+            <div class="bg-sun-accent"></div>
+
+            <!-- Top Navigation Bar -->
+            <header class="top-nav">
+                <a href="main.html" th:href="@{/}" class="brand">
+                    <span class="brand-icon">⛰️</span>
+                    <span class="brand-name">Travel Planner</span>
+                </a>
+                <div class="nav-actions">
+                    <a href="mytrips.html" th:href="@{/mytrips}" class="nav-pill" title="My Trips">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="profile.html" th:href="@{/profile}" class="nav-circle active" title="Profile">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                    <button type="button" class="nav-pill logout-nav-btn" data-logout title="Log Out">
+                        <span>Log Out</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="profile-container">
+                <!-- Left Column: Identity Card, Travel Stats & Logout -->
+                <aside class="profile-sidebar">
+                    <div class="identity-card">
+                        <div class="card-banner"></div>
+
+                        <!-- Avatar Upload -->
+                        <div class="avatar-wrapper">
+                            <img id="avatarPreview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Profile Avatar">
+                            <label for="avatarInput" class="avatar-edit-btn" title="Change profile photo">
+                                📷
+                            </label>
+                            <input type="file" id="avatarInput" accept="image/*" hidden>
+                        </div>
+
+                        <h2 id="displayUsername">Explorer</h2>
+                        <p id="displayEmail" class="user-email">loading@travelplanner.com</p>
+                        <p id="displayBio" class="user-bio"></p>
+                        <span class="member-badge">✈️ Verified Traveler</span>
+
+                        <!-- Live Travel Stats -->
+                        <div class="travel-stats">
+                            <div class="stat-item">
+                                <strong id="statTotalTrips">0</strong>
+                                <span>Total Trips</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <strong id="statUpcomingTrips">0</strong>
+                                <span>Upcoming</span>
+                            </div>
+                            <div class="stat-divider"></div>
+                            <div class="stat-item">
+                                <strong id="statCompletedTrips">0</strong>
+                                <span>Completed</span>
+                            </div>
+                        </div>
+
+                        <button type="button" id="logoutBtn" class="btn-logout" data-logout>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" y1="12" x2="9" y2="12"></line>
+                            </svg>
+                            Log Out
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Right Column: Account Details, Travel Preferences & Security -->
+                <section class="profile-content">
+                    <!-- 1. Personal Information -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <div>
+                                <span class="section-tag">ACCOUNT DETAILS</span>
+                                <h3>Personal Information</h3>
+                            </div>
+                            <span id="saveStatus" class="save-toast hidden">✓ Saved!</span>
+                        </div>
+
+                        <form id="profileForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="usernameInput">USERNAME</label>
+                                    <input type="text" id="usernameInput" disabled required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="emailInput">EMAIL ADDRESS</label>
+                                    <input type="email" id="emailInput" disabled required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bioInput">TRAVEL BIO / MOTTO</label>
+                                <input type="text" id="bioInput" disabled placeholder="e.g., Chasing mountain sunrises and coastal trails...">
+                            </div>
+
+                            <p id="profileErrorMsg" class="hidden" style="color: #dc2626; font-size: 0.85rem; margin-bottom: 0.75rem;"></p>
+                            <div class="form-actions">
+                                <button type="button" id="editProfileBtn" class="btn-secondary">Change</button>
+                                <button type="submit" id="saveProfileBtn" class="btn-primary hidden">Confirm</button>
+                                <button type="button" id="cancelProfileBtn" class="btn-secondary hidden">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- 2. Travel & App Preferences -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <div>
+                                <span class="section-tag">PREFERENCES</span>
+                                <h3>Travel & Planner Settings</h3>
+                            </div>
+                        </div>
+
+                        <div class="settings-list">
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <strong>Default Expense Currency</strong>
+                                    <span>Used as the default currency when adding new trip expenses</span>
+                                </div>
+                                <select id="prefCurrency" class="setting-select">
+                                    <option value="EUR">EUR (€)</option>
+                                    <option value="PLN">PLN (zł)</option>
+                                    <option value="USD">USD ($)</option>
+                                </select>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <strong>Trip Reminder Notifications</strong>
+                                    <span>Highlight upcoming trips 7 days before departure</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="prefReminders" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-row">
+                                <div class="setting-info">
+                                    <strong>Public Trip Sharing</strong>
+                                    <span>Allow generating shareable read-only links for your itineraries</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="prefSharing">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Password & Security -->
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <div>
+                                <span class="section-tag">SECURITY</span>
+                                <h3>Change Password</h3>
+                            </div>
+                        </div>
+
+                        <form id="passwordForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="newPassword">NEW PASSWORD</label>
+                                    <div class="password-field">
+                                        <input type="password" id="newPassword" placeholder="••••••••" minlength="6" required>
+                                        <button type="button" class="password-toggle-btn" aria-label="Show password" aria-pressed="false">
+                                            <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                <circle cx="12" cy="12" r="3"></circle>
+                                            </svg>
+                                            <svg class="icon-eye-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">CONFIRM NEW PASSWORD</label>
+                                    <div class="password-field">
+                                        <input type="password" id="confirmPassword" placeholder="••••••••" minlength="6" required>
+                                        <button type="button" class="password-toggle-btn" aria-label="Show password" aria-pressed="false">
+                                            <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                                <circle cx="12" cy="12" r="3"></circle>
+                                            </svg>
+                                            <svg class="icon-eye-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                                <line x1="1" y1="1" x2="23" y2="23"></line>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-secondary">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script src="../static/js/profile.js" th:src="@{/js/profile.js}"></script>
+    </th:block>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::title}, ~{::css}, ~{::content}, ~{::scripts})}">
+<head>
+    <title>Trip Itinerary - Travel Planner</title>
+    <th:block th:fragment="css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../static/css/mytrips.css" th:href="@{/css/mytrips.css}">
+        <link rel="stylesheet" href="../static/css/newtrip.css" th:href="@{/css/newtrip.css}">
+    </th:block>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <div class="new-trip-page">
+            <div class="bg-sun-accent"></div>
+            <div class="scenic-bg-overlay"></div>
+
+            <!-- Top Navigation -->
+            <header class="top-nav">
+                <a href="main.html" th:href="@{/}" class="brand">
+                    <span class="brand-icon">⛰️</span>
+                    <span class="brand-name">Travel Planner</span>
+                </a>
+                <div class="nav-actions">
+                    <a href="mytrips.html" th:href="@{/mytrips}" class="nav-pill">
+                        <span>My Trips</span>
+                    </a>
+                    <a href="profile.html" th:href="@{/profile}" class="nav-circle" title="Profile">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </header>
+
+            <main class="builder-container">
+                <!-- Left Column: Trip Summary -->
+                <aside class="trip-core-column">
+                    <a href="mytrips.html" th:href="@{/mytrips}" class="back-link">← Back to My Trips</a>
+
+                    <div class="form-card">
+                        <span class="form-subtitle">TRIP ITINERARY</span>
+                        <h2 id="tripTitleHeader">Loading trip...</h2>
+                        <p id="tripDatesHeader" style="color: var(--teal-primary); font-weight: 600; margin-bottom: 10px;"></p>
+                        <p id="tripDescHeader" style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 18px;"></p>
+
+                        <div class="cost-summary-box">
+                            <span>Total Expenses</span>
+                            <strong id="tripTotalCost">0.00 EUR</strong>
+                        </div>
+
+                        <div class="wizard-actions">
+                            <button type="button" id="editBtn" class="btn-secondary" onclick="enterEditMode()">Edit</button>
+                            <button type="button" id="saveBtn" class="btn-primary btn-full hidden" onclick="saveAllPendingChanges()">Save</button>
+                            <button type="button" id="cancelBtn" class="btn-secondary hidden" onclick="cancelEditMode()">Cancel</button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Right Column: View Lists + Edit Forms (hidden until Edit) -->
+                <section class="itinerary-builder-column">
+                    <div class="category-tabs">
+                        <button type="button" class="cat-tab active" data-tab="transport">✈️ Transport (<span id="count-transport">0</span>)</button>
+                        <button type="button" class="cat-tab" data-tab="activity">🏛️ Activities (<span id="count-activity">0</span>)</button>
+                        <button type="button" class="cat-tab" data-tab="restaurant">🍽️ Restaurants (<span id="count-restaurant">0</span>)</button>
+                        <button type="button" class="cat-tab" data-tab="expense">💳 Expenses (<span id="count-expense">0</span>)</button>
+                    </div>
+
+                    <!-- 1. TRANSPORT -->
+                    <div class="tab-panel active" id="panel-transport">
+                        <div id="editControls" class="edit-controls hidden">
+                            <div class="sub-card">
+                                <h4 id="trFormTitle">Add Transport</h4>
+                                <input type="hidden" id="trEditId">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>TYPE *</label>
+                                        <input type="text" id="trType" placeholder="e.g., Flight, Train (Lisbon → Sintra)">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>DEPARTURE DATE *</label>
+                                        <input type="date" id="trDepDate">
+                                    </div>
+                                </div>
+                                <div class="form-row three-col">
+                                    <div class="form-group">
+                                        <label>DEPARTURE TIME</label>
+                                        <input type="time" id="trDepTime">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>ARRIVAL DATE</label>
+                                        <input type="date" id="trArrDate">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>ARRIVAL TIME</label>
+                                        <input type="time" id="trArrTime">
+                                    </div>
+                                </div>
+                                <div class="inline-expense-box">
+                                    <span class="inline-expense-title">Expense (Currency locked: <span class="locked-currency">EUR</span>)</span>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>AMOUNT (<span class="locked-currency">EUR</span>)</label>
+                                            <input type="number" id="trCost" step="0.01" min="0" placeholder="0.00">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>NOTE</label>
+                                            <input type="text" id="trExpDesc" placeholder="e.g., Ticket">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-primary" id="saveTrBtn" onclick="saveTransport()">Add to Trip</button>
+                                <button type="button" class="btn-secondary hidden" id="cancelTrBtn" onclick="resetTransportForm()">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="added-items-list" id="list-transport"></div>
+                    </div>
+
+                    <!-- 2. ACTIVITIES -->
+                    <div class="tab-panel" id="panel-activity">
+                        <div class="edit-controls hidden">
+                            <div class="sub-card">
+                                <h4 id="actFormTitle">Add Activity</h4>
+                                <input type="hidden" id="actEditId">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>NAME *</label>
+                                        <input type="text" id="actName" placeholder="e.g., Pena Palace">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>LOCATION</label>
+                                        <input type="text" id="actLocation" placeholder="e.g., Sintra">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>DATE *</label>
+                                        <input type="date" id="actDate">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>TIME</label>
+                                        <input type="time" id="actTime">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>DESCRIPTION</label>
+                                    <input type="text" id="actDesc" placeholder="Notes or ticket info">
+                                </div>
+                                <div class="inline-expense-box">
+                                    <span class="inline-expense-title">Expense (Currency locked: <span class="locked-currency">EUR</span>)</span>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>AMOUNT (<span class="locked-currency">EUR</span>)</label>
+                                            <input type="number" id="actCost" step="0.01" min="0" placeholder="0.00">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>NOTE</label>
+                                            <input type="text" id="actExpDesc" placeholder="e.g., Entry ticket">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-primary" id="saveActBtn" onclick="saveActivity()">Add to Trip</button>
+                                <button type="button" class="btn-secondary hidden" id="cancelActBtn" onclick="resetActivityForm()">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="added-items-list" id="list-activity"></div>
+                    </div>
+
+                    <!-- 3. RESTAURANTS -->
+                    <div class="tab-panel" id="panel-restaurant">
+                        <div class="edit-controls hidden">
+                            <div class="sub-card">
+                                <h4 id="restFormTitle">Add Restaurant</h4>
+                                <input type="hidden" id="restEditId">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>NAME *</label>
+                                        <input type="text" id="restName" placeholder="e.g., Time Out Market">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>ADDRESS</label>
+                                        <input type="text" id="restAddress" placeholder="e.g., Lisbon">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>DATE *</label>
+                                        <input type="date" id="restDate">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>TIME</label>
+                                        <input type="time" id="restTime">
+                                    </div>
+                                </div>
+                                <div class="inline-expense-box">
+                                    <span class="inline-expense-title">Expense (Currency locked: <span class="locked-currency">EUR</span>)</span>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>AMOUNT (<span class="locked-currency">EUR</span>)</label>
+                                            <input type="number" id="restCost" step="0.01" min="0" placeholder="0.00">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>NOTE</label>
+                                            <input type="text" id="restExpDesc" placeholder="e.g., Dinner">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn-primary" id="saveRestBtn" onclick="saveRestaurant()">Add to Trip</button>
+                                <button type="button" class="btn-secondary hidden" id="cancelRestBtn" onclick="resetRestaurantForm()">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="added-items-list" id="list-restaurant"></div>
+                    </div>
+
+                    <!-- 4. EXPENSES -->
+                    <div class="tab-panel" id="panel-expense">
+                        <div class="edit-controls hidden">
+                            <div class="sub-card">
+                                <h4 id="expFormTitle">Add Expense</h4>
+                                <input type="hidden" id="expEditId">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>DESCRIPTION *</label>
+                                        <input type="text" id="expDesc" placeholder="e.g., Hotel 3 nights">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>CATEGORY</label>
+                                        <select id="expCategory">
+                                            <option value="Accommodation">Accommodation</option>
+                                            <option value="Transport">Transport</option>
+                                            <option value="Food">Food</option>
+                                            <option value="Activities">Activities</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>AMOUNT (<span class="locked-currency">EUR</span>) *</label>
+                                        <input type="number" id="expAmount" step="0.01" min="0" placeholder="0.00">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>START DATE</label>
+                                        <input type="date" id="expDate">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <button type="button" class="btn-secondary" id="toggleExpDate2Btn" onclick="toggleExpenseDate2()">
+                                        + Multi-day expense
+                                    </button>
+                                </div>
+                                <div class="form-group hidden" id="expDate2Group">
+                                    <label>END DATE</label>
+                                    <input type="date" id="expDate2">
+                                </div>
+                                <button type="button" class="btn-primary" id="saveExpBtn" onclick="saveExpense()">Add to Trip</button>
+                                <button type="button" class="btn-secondary hidden" id="cancelExpBtn" onclick="resetExpenseForm()">Cancel</button>
+                            </div>
+                        </div>
+                        <div class="added-items-list" id="list-expense"></div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script src="../static/js/trip-details.js" th:src="@{/js/trip-details.js}"></script>
+    </th:block>
+</body>
+</html>
+```[cite: 3]

@@ -1,0 +1,179 @@
+/* Reset and base page styling */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f2f2f2;
+    background-image: url('/images/background_image.jpg'); 
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* Two-column auth layout */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    align-items: flex-start; 
+    padding: 12vh 1rem 0 1rem; /* Keep left edge tight so the quote sits over the open area */
+    margin: 0 auto;
+}
+
+/* Left-side quote over the background photo */
+.photo {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; 
+    padding-top: 15vh; 
+    margin-left: -1rem;
+}
+
+.photo-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.2rem;
+    color: #333333;
+    white-space: nowrap; 
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8); 
+}
+
+/* Right column: heading + form wrapper */
+.login {
+    justify-self: end;
+    width: 100%;
+    max-width: 450px;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    margin-top: -1rem; 
+}
+
+.login h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+}
+
+/* Small eyebrow above the main title */
+.login h1::before {
+    content: "Welcome!";
+    display: block;
+    font-size: 0.95rem;
+    color: #999;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+}
+
+/* Form card and underlined inputs */
+form {
+    background-color: #ffffff;
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05); 
+    margin-bottom: 1.5rem;
+}
+
+form label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #888888;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.5px;
+}
+
+form input {
+    width: 100%;
+    padding: 0.8rem 0;
+    margin-bottom: 1.8rem;
+    border: none;
+    border-bottom: 1px solid #e0e0e0; 
+    font-size: 0.95rem;
+    color: #333;
+    transition: border-color 0.3s;
+    background-color: transparent;
+}
+
+form input:focus {
+    outline: none;
+    border-bottom-color: #17a2b8; 
+}
+
+form input:last-of-type {
+    margin-bottom: 1.5rem;
+}
+
+/* Main submit button */
+.login-btn {
+    width: 100%;
+    padding: 0.9rem;
+    background-color: #17a2b8; 
+    color: #ffffff;
+    border: none;
+    border-radius: 25px; 
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(23, 162, 184, 0.3);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.login-btn:hover {
+    background-color: #138496;
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+/* Switch between login and sign-up links */
+.signup-wrapper {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.signup-text {
+    display: inline;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.signup-link {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: #17a2b8;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 0.25rem;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}
+
+.login > .signup-text, .login > .signup-link {
+    align-self: center;
+}
+
+/* Stack layout and hide photo on smaller screens */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: 1fr; 
+        padding: 2rem;
+        height: auto;
+    }
+    
+    .photo {
+        display: none; 
+    }
+}

@@ -1,0 +1,144 @@
+/* Full-viewport base setup */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Verdana', 'Tahoma', 'Arial', sans-serif;
+    height: 100%;
+}
+
+/* Full-bleed hero backdrop */
+.main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    background-image: url('/images/main_image.png');
+    background-size: cover;
+    background-position: center;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+/* Stacked quick links in the top-right corner */
+.top-nav {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+/* Pill icon buttons that expand on hover/focus */
+.nav-icon-btn {
+    display: inline-flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 48px;
+    min-width: 48px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333333;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    white-space: nowrap;
+    transition: background-color 0.25s ease, transform 0.2s ease, padding 0.28s ease;
+}
+
+.nav-icon-btn svg {
+    flex-shrink: 0;
+}
+
+/* Hidden label revealed when hovering or focusing the pill */
+.nav-label {
+    max-width: 0;
+    opacity: 0;
+    margin-right: 0;
+    overflow: hidden;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    transform: translateX(8px);
+    transition: max-width 0.28s ease, opacity 0.2s ease, margin-right 0.28s ease, transform 0.28s ease;
+}
+
+.nav-icon-btn:hover,
+.nav-icon-btn:focus-visible {
+    background-color: #cde6ff;
+    padding: 0 18px;
+    transform: translateY(-2px);
+}
+
+.nav-icon-btn:hover .nav-label,
+.nav-icon-btn:focus-visible .nav-label {
+    max-width: 140px;
+    opacity: 1;
+    margin-right: 10px;
+    transform: translateX(0);
+}
+
+/* Centered welcome copy block */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 650px;
+    margin-top: 10vh;
+}
+
+.hero-section h1 {
+    font-family: 'Fredoka', sans-serif;
+    color: white;
+    font-size: 2.8rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.hero-section p {
+    color: white;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Primary call-to-action pill */
+.oval-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 14px 36px;
+    border-radius: 30px;
+    background-color: white;
+    color: #111;
+    text-decoration: none;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.oval-btn:hover {
+    background-color: #cde6ff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Mobile adjustments */
+@media (max-width: 900px) {
+    .hero-section {
+        padding: 0 20px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+}

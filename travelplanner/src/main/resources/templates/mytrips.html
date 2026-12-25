@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::title}, ~{::css}, ~{::content}, ~{::scripts})}">
+<head>
+    <title>My Trips - Travel Planner</title>
+    <th:block th:fragment="css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../static/css/mytrips.css" th:href="@{/css/mytrips.css}">
+    </th:block>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <div class="trips-page">
+            <!-- Decorative Background Elements matching Login Aesthetic -->
+            <div class="bg-sun-accent"></div>
+
+            <!-- Top Navigation Bar -->
+            <header class="top-nav">
+                <a href="main.html" th:href="@{/}" class="brand">
+                    <span class="brand-icon">⛰️</span>
+                    <span class="brand-name">Travel Planner</span>
+                </a>
+                <div class="nav-actions">
+                    <a href="mytrips.html" th:href="@{/mytrips}" class="nav-pill active" title="My Trips">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                        <span>My Trips</span>
+                    </a>
+                    <a href="profile.html" th:href="@{/profile}" class="nav-circle" title="Profile">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Controls & Header -->
+            <main class="container">
+                <section class="page-header">
+                    <div class="title-group">
+                        <h1>My Trips</h1>
+                        <p>Your upcoming adventures and past memories</p>
+                    </div>
+
+                    <div class="controls-group">
+                        <div class="filter-pills" id="filterPills">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                            <button class="filter-btn" data-filter="past">Past</button>
+                        </div>
+
+                        <div class="search-box">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="searchInput" placeholder="Search destination...">
+                        </div>
+
+                        <a href="newtrip.html" th:href="@{/newtrip}" class="btn-primary">+ Plan New Trip</a>
+                    </div>
+                </section>
+
+                <!-- Dynamic Trips Grid -->
+                <section id="tripsGrid" class="trips-grid"></section>
+
+                <!-- Interesting Empty State (Shown when GET /trips returns []) -->
+                <section id="emptyState" class="empty-state hidden">
+                    <div class="empty-hero">
+                        <div class="empty-illustration">
+                            <div class="sun-circle"></div>
+                            <svg viewBox="0 0 200 100" class="mountain-svg">
+                                <polygon points="10,95 65,25 120,95" fill="#2c3e50"/>
+                                <polygon points="65,25 82,47 68,52 58,43" fill="#f8fafc"/>
+                                <polygon points="75,95 130,35 185,95" fill="#17a2b8"/>
+                                <polygon points="130,35 144,51 132,55 122,48" fill="#f8fafc"/>
+                            </svg>
+                        </div>
+                        <p class="script-quote">Travelling broadens horizons</p>
+                        <h2>Your passport is waiting for its next stamp</h2>
+                        <p class="empty-subtext">You haven't planned any trips yet. Start from scratch or pick one of these curated getaways to pre-fill your itinerary:</p>
+                        <a href="newtrip.html" th:href="@{/newtrip}" class="btn-primary">Create Custom Trip</a>
+                    </div>
+
+                    <!-- Interactive Trip Ideas / Starter Templates -->
+                    <div class="ideas-section">
+                        <h3>Need inspiration? Click an idea to start planning</h3>
+                        <div class="ideas-grid">
+                            <div class="idea-card" data-title="Sintra & Atlantic Coast" data-dest="Sintra, Portugal" data-days="4" data-budget="450">
+                                <img src="https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=600&q=80" alt="Sintra Palace">
+                                <div class="idea-body">
+                                    <span class="idea-tag">Weekend Escape</span>
+                                    <h4>Sintra & Atlantic Coast</h4>
+                                    <p>Palácio da Pena, Quinta da Regaleira & Praia da Ursa cliffs.</p>
+                                    <span class="use-idea-link">Use this idea →</span>
+                                </div>
+                            </div>
+
+                            <div class="idea-card" data-title="Alpine Meadow Trek" data-dest="Dolomites, Italy" data-days="6" data-budget="900">
+                                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Alpine Mountains">
+                                <div class="idea-body">
+                                    <span class="idea-tag">Nature & Hiking</span>
+                                    <h4>Alpine Meadow Trek</h4>
+                                    <p>Scenic mountain trails, sunrise viewpoints, and cozy lodges.</p>
+                                    <span class="use-idea-link">Use this idea →</span>
+                                </div>
+                            </div>
+
+                            <div class="idea-card" data-title="Historic Streets & Cafés" data-dest="Florence, Italy" data-days="5" data-budget="750">
+                                <img src="https://images.unsplash.com/photo-1543429258-c5ca3e0c2e93?auto=format&fit=crop&w=600&q=80" alt="Florence Streets">
+                                <div class="idea-body">
+                                    <span class="idea-tag">Culture & Food</span>
+                                    <h4>Historic Streets & Cafés</h4>
+                                    <p>Art galleries, cobblestone piazzas, and sunset river walks.</p>
+                                    <span class="use-idea-link">Use this idea →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Create / Edit Trip Modal -->
+            <div id="tripModal" class="modal-backdrop hidden">
+                <div class="modal-card">
+                    <button class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+                    <span class="modal-subtitle" id="modalSubtitle">NEW ADVENTURE</span>
+                    <h2 id="modalTitle">Plan your next trip</h2>
+
+                    <form id="tripForm">
+                        <input type="hidden" id="tripId">
+
+                        <div class="form-group">
+                            <label for="tripName">TRIP TITLE</label>
+                            <input type="text" id="tripName" placeholder="e.g., Summer Mountain Escape" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tripDestination">DESTINATION</label>
+                            <input type="text" id="tripDestination" placeholder="e.g., Lisbon, Portugal" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startDate">START DATE</label>
+                                <input type="date" id="startDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="endDate">END DATE</label>
+                                <input type="date" id="endDate" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tripBudget">ESTIMATED BUDGET (€)</label>
+                            <input type="number" id="tripBudget" placeholder="e.g., 600" min="0" step="10">
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-full" id="saveTripBtn">Create Trip</button>
+                    </form>
+                </div>
+            </div>
+            <!-- Hidden file input for changing trip cover image -->
+            <input type="file" id="tripCoverInput" accept="image/*" hidden>
+        </div>
+    </th:block>
+
+    <th:block th:fragment="scripts">
+        <script src="../static/js/mytrips.js" th:src="@{/js/mytrips.js}"></script>
+    </th:block>
+</body>
+</html>

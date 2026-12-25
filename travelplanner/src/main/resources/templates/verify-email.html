@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::title}, ~{::css}, ~{::content}, ~{::scripts})}">
+<head>
+    <title>Email Verification</title>
+    <th:block th:fragment="css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../static/css/login.css" th:href="@{/css/login.css}">
+        <link rel="stylesheet" href="../static/css/verify-email.css" th:href="@{/css/verify-email.css}">
+    </th:block>
+</head>
+<body>
+    <th:block th:fragment="content">
+        <div class="container">
+            <div class="photo">
+                <p class="photo-text">Travelling broadens horizons</p>
+            </div>
+
+            <div class="login">
+                <th:block th:if="${status == 'success'}">
+                    <h1>Email verified</h1>
+                    <div class="verify-box">
+                        <span class="verify-badge verify-badge--success">Verified</span>
+                        <p class="verify-message verify-message--success">
+                            Your account is now active. You can log in and start planning trips.
+                        </p>
+                        <a href="/login" th:href="@{/login}" class="login-btn verify-btn-link">
+                            Go to Login
+                        </a>
+                    </div>
+                </th:block>
+
+                <th:block th:unless="${status == 'success'}">
+                    <h1>Verification failed</h1>
+                    <div class="verify-box">
+                        <span class="verify-badge verify-badge--error">Link invalid</span>
+                        <p class="verify-message verify-message--error"
+                           th:text="${message != null ? message : 'This verification link is invalid or has expired.'}">
+                            This verification link is invalid or has expired.
+                        </p>
+                        <a href="/signup" th:href="@{/signup}" class="login-btn verify-btn-link">
+                            Back to Sign Up
+                        </a>
+                        <div class="signup-wrapper">
+                            <p class="signup-text">Already verified?</p>
+                            <a href="/login" th:href="@{/login}" class="signup-link">Login</a>
+                        </div>
+                    </div>
+                </th:block>
+            </div>
+        </div>
+    </th:block>
+
+    <th:block th:fragment="scripts"></th:block>
+</body>
+</html>
