@@ -1,0 +1,4 @@
+security:
+  jwt:
+    token:
+      secret-key: ${JWT_SECRET:dev-only-placeholder-change-in-prod-32chars}
