@@ -3,6 +3,7 @@
 A full-stack web application for planning multi-day trips, organizing daily itineraries, and keeping travel budgets under control. Users can create trips in a guided wizard, attach transports, activities, and restaurants, track expenses in a single trip currency, and manage their accounts securely with JWT, OAuth 2.0, and email verification.
 
 **Live Demo:** https://travel-planner-springboot.onrender.com/
+
 **Project Specification:** [projectSpecification.pdf](./projectSpecification.pdf)
  
 > **Note on Free-Tier Hosting & Verification Emails:**
