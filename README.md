@@ -2,9 +2,13 @@
 
 A full-stack web application for planning multi-day trips, organizing daily itineraries, and keeping travel budgets under control. Users can create trips in a guided wizard, attach transports, activities, and restaurants, track expenses in a single trip currency, and manage their accounts securely with JWT, OAuth 2.0, and email verification.
 
-> **Live Demo:** _Coming soon_  
+> **Live Demo:** [https://travel-planner-springboot.onrender.com/]
 > **Project Specification:** [projectSpecification.pdf](./projectSpecification.pdf)
-
+> 
+> **Note on Free-Tier Hosting & Verification Emails:**
+> This application is deployed using free-tier services (**Render**, **Neon PostgreSQL**, and **Brevo**).
+> - **Initial load time:** Because Render's free tier spins down the server after a period of inactivity, the **first request may take 30–60 seconds** (cold start) to wake up the application and database. Once loaded, subsequent requests will run normally.
+> - **Verification email sender:** Due to using Brevo's free tier without a custom verified domain, confirmation emails are sent from a default shared address (e.g., `*@*.brevosend.com`). This is completely safe and expected—just check your spam/promotions folder if you don't see it right away.
 ## Screenshots
 
 ### Landing Page
